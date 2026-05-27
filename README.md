@@ -108,13 +108,3 @@ The compilation process is divided into distinct phases, each handled by a dedic
 | **Compile Code** | `Ctrl + Enter` |
 | **Clear Editor** | `Ctrl + L` |
 | **Download Output** | Use the "Download `.asm`" button |
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to open a new issue or submit a pull request.
-
-## 📝 License
-
-This project is open-source and available under the MIT License.
