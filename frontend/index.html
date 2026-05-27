@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>C++ to 8085 Assembly Compiler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AssembleX</h1>
+            <p>Compile C++ code into Intel 8085 Assembly Language</p>
+        </header>
+
+        <main class="grid-layout">
+            <section class="editor-section card">
+                <div class="card-header">
+                    <h2>Source Code <span id="lineIndicator" class="line-indicator"></span></h2>
+                    <div class="btn-group">
+                        <button id="clearBtn" class="btn secondary-btn" title="Clear editor (Ctrl+L)">Clear</button>
+                        <button id="compileBtn" class="btn primary-btn" title="Compile (Ctrl+Enter)">Compile to 8085</button>
+                    </div>
+                </div>
+                <textarea id="codeEditor" spellcheck="false" placeholder="Write your C++ code here...">int main() {
+
+    int count = 1;
+    int sum = 0;
+
+    do {
+        sum += count;
+        count++;
+    } while (count <= 5);
+
+    cout << sum;
+
+    int day = 3;
+    int hours;
+
+    switch (day) {
+        case 1: hours = 8;  break;
+        case 2: hours = 7;  break;
+        case 3: hours = 9;  break;
+        case 4: hours = 6;  break;
+        case 5: hours = 5;  break;
+        default: hours = 0; break;
+    }
+
+    cout << hours;
+
+    return 0;
+}</textarea>
+            </section>
+
+            <section class="output-section">
+                <div class="card flex-grow" style="flex: 2;">
+                    <div class="card-header">
+                        <h2>8085 Assembly Code</h2>
+                        <button id="downloadBtn" class="btn secondary-btn" title="Download .asm file" disabled>Download .asm</button>
+                    </div>
+                    <pre id="assemblyOutput" class="output-box code-font"></pre>
+                </div>
+
+                <div class="lower-outputs" style="flex: 3; display: flex; gap: 1.5rem;">
+                    <div class="card flex-grow">
+                        <div class="card-header">
+                            <h2>Tokens</h2>
+                            <span id="tokenCount" class="badge"></span>
+                        </div>
+                        <div id="tokensOutput" class="output-box small-text"></div>
+                    </div>
+
+                    <div class="card flex-grow">
+                        <div class="card-header">
+                            <h2>Symbol Table &amp; Errors</h2>
+                        </div>
+                        <div class="output-box">
+                            <div id="symbolsOutput" class="small-text"></div>
+                            <div id="errorsOutput" class="error-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
